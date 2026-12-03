@@ -139,12 +139,18 @@ divide.addEventListener('click', () => {
     operatorClicked = true;
     return screen.textContent += " / ";
 })
+
 const equals = document.querySelector('#equals')
 equals.addEventListener('click', () => {
-    operatorClicked = false;
-    equalsClicked = true;
-    operandOne = screen.textContent = calculate(currentOperator, operandOne, operandTwo);
-    return operandTwo = "";
+    
+    if (operandOne === "" || operandTwo === "" || currentOperator === ""){
+        return;
+    } else {
+        operandOne = screen.textContent = calculate(currentOperator, operandOne, operandTwo);
+        operatorClicked = false;
+        equalsClicked = true;
+        return operandTwo = "";
+    } 
 })
 
 const inputNumber = (digit) =>{
@@ -191,10 +197,21 @@ clear.addEventListener('click', () => {
     operandTwo = "";
     currentOperator = "";
     operatorClicked = false;
+    equalsClicked = false;
     return screen.textContent = number;
 });
 
 const del = document.querySelector('#del')
 del.addEventListener('click', () => {
-    return screen.textContent = screen.textContent.slice(0, -1);
+    if (operandOne !== "" && operatorClicked === false&& operandTwo === ""){
+        operandOne = operandOne.slice(0, -1);
+        screen.textContent = screen.textContent.slice(0, -1);
+    } else if (operandOne !== "" && operatorClicked === true && operandTwo === ""){
+        operatorClicked = false;
+        currentOperator = currentOperator.slice(0, -1);
+        screen.textContent = screen.textContent.slice(0, -3);
+    } else if (operandTwo !== ""){
+        operandTwo = operandTwo.slice(0, -1);
+        screen.textContent = screen.textContent.slice(0, -1);
+    }
 })

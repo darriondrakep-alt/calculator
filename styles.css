@@ -23,7 +23,8 @@ body{
     margin: 10px 0px;
     gap: 30px;
     color: white;
-
+    box-shadow: inset  -2px -3px 3px #fafafa,
+                        -2px -2px 5px #242424;
 }
 
 .h1-con{
@@ -47,11 +48,12 @@ h1{
 }
 
 .screen{
+    box-shadow: 2px 2px 4px #909090;
     background-color: rgb(42, 88, 42);
     color: rgb(41, 40, 40);
     border-radius: 10px;
     height: 25%;
-    font-size: 5rem;
+    font-size: 5em;
     display: flex;
     justify-content: end;
     align-items: end;
@@ -71,6 +73,7 @@ h1{
     border: 2px solid rgb(25, 25, 25);
     border-radius: 0.8em;
     font-size: 1.3rem;
+    box-shadow: inset -2px -2px 4px #ffffff;
 }
 
 .btn:active{
