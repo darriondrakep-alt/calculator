@@ -3,6 +3,8 @@ const container = document.querySelector(".container")
 
 
 let number = 0;
+let operatorClicked = false;
+let equalsClicked = false;
 const screen = document.querySelector(".screen")
 
 screen.textContent = number;
@@ -10,53 +12,53 @@ screen.textContent = number;
 
 const numOne = document.querySelector('#one')
 numOne.addEventListener('click', () => {
+    inputNumber("1");
     if (screen.textContent === "0"){
-        operandOne = "1";
         return screen.textContent = "1";
     } else {
-        operandTwo = '1';
     return screen.textContent += "1";
     }
-})
 
+})
 const numTwo = document.querySelector('#two')
 numTwo.addEventListener('click', () => {
+    inputNumber("2");
     if (screen.textContent === "0"){
         return screen.textContent = "2";
     } else {
     return screen.textContent += "2";
     }
 })
-
 const numThree = document.querySelector('#three')
 numThree.addEventListener('click', () => {
+    inputNumber("3");
     if (screen.textContent === "0"){
         return screen.textContent = "3";
     } else {
     return screen.textContent += "3";
     }
 })
-
 const numFour = document.querySelector('#four')
 numFour.addEventListener('click', () => {
+    inputNumber("4");
     if (screen.textContent === "0"){
         return screen.textContent = "4";
     } else {
     return screen.textContent += "4";
     }
 })
-
 const numFive = document.querySelector('#five')
 numFive.addEventListener('click', () => {
+    inputNumber("5");
     if (screen.textContent === "0"){
         return screen.textContent = "5";
     } else {
     return screen.textContent += "5";
     }
 })
-
 const numSix = document.querySelector('#six')
 numSix.addEventListener('click', () => {
+    inputNumber("6");
     if (screen.textContent === "0"){
         return screen.textContent = "6";
     } else {
@@ -65,6 +67,7 @@ numSix.addEventListener('click', () => {
 })
 const numSeven = document.querySelector('#seven')
 numSeven.addEventListener('click', () => {
+    inputNumber("7");
     if (screen.textContent === "0"){
         return screen.textContent = "7";
     } else {
@@ -74,6 +77,7 @@ numSeven.addEventListener('click', () => {
 
 const numEight = document.querySelector('#eight')
 numEight.addEventListener('click', () => {
+    inputNumber("8");
     if (screen.textContent === "0"){
         return screen.textContent = "8";
     } else {
@@ -83,6 +87,7 @@ numEight.addEventListener('click', () => {
 
 const numNine = document.querySelector('#nine')
 numNine.addEventListener('click', () => {
+    inputNumber("9");
     if (screen.textContent === "0"){
         return screen.textContent = "9";
     } else {
@@ -92,6 +97,7 @@ numNine.addEventListener('click', () => {
 
 const numZero = document.querySelector('#zero')
 numZero.addEventListener('click', () => {
+    inputNumber("0");
     if (screen.textContent === "0"){
         return screen.textContent = "0";
     } else {
@@ -112,24 +118,49 @@ decimal.addEventListener('click', () => {
 const plus = document.querySelector('#plus')
 plus.addEventListener('click', () => {
     currentOperator = "+"
+    operatorClicked = true;
     return screen.textContent += " + ";
 })
 const minus = document.querySelector('#minus')
 minus.addEventListener('click', () => {
+    currentOperator = "-"
+    operatorClicked = true;
     return screen.textContent += " - ";
 })
 const times = document.querySelector('#times')
 times.addEventListener('click', () => {
+    currentOperator = "*"
+    operatorClicked = true;
     return screen.textContent += " x ";
 })
 const divide = document.querySelector('#divide')
 divide.addEventListener('click', () => {
+    currentOperator = "÷"
+    operatorClicked = true;
     return screen.textContent += " / ";
 })
 const equals = document.querySelector('#equals')
 equals.addEventListener('click', () => {
-    return screen.textContent = calculate(currentOperator, operandOne, operandTwo);
+    operatorClicked = false;
+    equalsClicked = true;
+    operandOne = screen.textContent = calculate(currentOperator, operandOne, operandTwo);
+    return operandTwo = "";
 })
+
+const inputNumber = (digit) =>{
+    if (operatorClicked !== true){
+        operandOne += digit;
+    } else {
+        operandTwo += digit;
+    }
+
+    console.log({
+    operandOne,
+    operandTwo,
+    operatorClicked,
+    currentOperator
+});
+}
 
 const operator = {
     add: (x, y) => { return x + y },
@@ -137,9 +168,9 @@ const operator = {
     multiply: (x, y) => {return x * y},
     division: (x, y) => {return x / y},
 }
-    let operandOne;
-    let operandTwo;
-    let currentOperator;
+    let operandOne = "";
+    let operandTwo = "";
+    let currentOperator = "";
 
 const calculate = (operation, x, y) => {
 
@@ -149,13 +180,17 @@ const calculate = (operation, x, y) => {
         return operator.subtract(Number(x), Number(y));
     } else if (operation === "*"){
         return operator.multiply(Number(x), Number(y));
-    } else if (operation === "/"){
+    } else if (operation === "÷"){
         return operator.division(Number(x), Number(y));
     }
 }
 
 const clear = document.querySelector('#clear')
 clear.addEventListener('click', () => {
+    operandOne = "";
+    operandTwo = "";
+    currentOperator = "";
+    operatorClicked = false;
     return screen.textContent = number;
 });
 

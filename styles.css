@@ -23,11 +23,27 @@ body{
     margin: 10px 0px;
     gap: 30px;
     color: white;
+
 }
 
 .h1-con{
     display: flex;
     justify-content: center;
+}
+
+h1{
+    background: linear-gradient(110deg, rgba(255,255,255,0) 38%, 
+                                        rgba(255,255,255,0.65) 47%, 
+                                        rgba(255,255,255,0.9) 50%, 
+                                        rgba(255,255,255,0.65) 53%, 
+                                        rgba(255,255,255,0) 62%), 
+                linear-gradient(180deg, #7E7E84 0%, #D9DCE1 18%, 
+                                        #FFFFFF 34%,#A9AEB6 50%, 
+                                        #62666D 58%,#A9AEB6 74%, 
+                                        #E7EAEE 92%, #FFFFFF 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 .screen{
