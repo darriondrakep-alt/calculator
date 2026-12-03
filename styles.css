@@ -2,45 +2,65 @@
     padding: 0;
     margin: 0;
     box-sizing: border-box;
-   /* border: 1px solid red;*/
 }
 
-h1 {
+body{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.container{
+    background-color: rgb(25, 25, 25);
+    display: flex;
+    flex-direction: column;
+    width: 30vw;
+    aspect-ratio: 9 / 16;
+    padding: 20px 20px 20px;
+    border-radius: 20px;
+    flex-wrap: wrap;
+    margin: 10px 0px;
+    gap: 30px;
+    color: white;
+}
+
+.h1-con{
     display: flex;
     justify-content: center;
 }
 
-.container{
-    margin: 0 35vw;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    height: 80vh;
-    width: 30vw;
-    gap: 10px;
-    justify-content: end;
-    flex-wrap: wrap;
-}
-
 .screen{
-    width: 300px;
-    height: 150px;
-    font-size: 2rem;
+    background-color: rgb(42, 88, 42);
+    color: rgb(41, 40, 40);
+    border-radius: 10px;
+    height: 25%;
+    font-size: 5rem;
     display: flex;
     justify-content: end;
     align-items: end;
+    padding: 10px;
 }
 
 .btns{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    height: 60%
 }
 
 .btn{
-    aspect-ratio: 1;
-    height: 70px;
+    width: 25%;
+    background-color: rgba(255, 255, 255, 0.6);
+    border: 2px solid rgb(25, 25, 25);
+    border-radius: 0.8em;
+    font-size: 1.3rem;
 }
 
-.fifthRow{
-    display: flex;
-    justify-content: end;
-    gap: 4px;
+.btn:active{
+    transform: scale(0.9);
+}
+
+#zero{
+    width: 50%;
 }
