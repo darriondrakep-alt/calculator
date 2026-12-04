@@ -108,7 +108,11 @@ numZero.addEventListener('click', () => {
 
 const percent = document.querySelector('#percent')
 percent.addEventListener('click', () => {
-    return screen.textContent += "% ";
+    if (screen.textContent.includes("%")){
+        return
+    }
+    screen.textContent += "% ";
+    return screen.textContent = operator.percentage(operandOne);
 })
 
 const decimal = document.querySelector('#decimal')
@@ -219,6 +223,7 @@ const operator = {
     subtract: (x, y) => {return x - y},
     multiply: (x, y) => {return x * y},
     division: (x, y) => {return x / y},
+    percentage: (x) => {return x / 100},
 }
     let operandOne = "";
     let operandTwo = "";
