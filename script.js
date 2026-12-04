@@ -127,6 +127,10 @@ decimal.addEventListener('click', () => {
 const plus = document.querySelector('#plus')
 plus.addEventListener('click', () => {
     
+    if (currentOperator.includes("+")){
+        return
+    }
+
      if (operandOne !== "" && operatorClicked !== false && operandTwo !== ""){
         operandOne = calculate(currentOperator, operandOne, operandTwo);
         operandTwo = "";
@@ -138,6 +142,10 @@ plus.addEventListener('click', () => {
 })
 const minus = document.querySelector('#minus')
 minus.addEventListener('click', () => {
+    
+    if (currentOperator.includes("-")){
+        return
+    }
     if (operandOne !== "" && operatorClicked !== false && operandTwo !== ""){
         operandOne = calculate(currentOperator, operandOne, operandTwo);
         operandTwo = "";
@@ -149,6 +157,10 @@ minus.addEventListener('click', () => {
 })
 const times = document.querySelector('#times')
 times.addEventListener('click', () => {
+    
+    if (currentOperator.includes("*")){
+        return
+    }
     if (operandOne !== "" && operatorClicked !== false && operandTwo !== ""){
         operandOne = calculate(currentOperator, operandOne, operandTwo);
         operandTwo = "";
@@ -161,6 +173,9 @@ times.addEventListener('click', () => {
 const divide = document.querySelector('#divide')
 divide.addEventListener('click', () => {
     
+    if (currentOperator.includes("/")){
+        return
+    }
     if (operandOne !== "" && operatorClicked !== false && operandTwo !== ""){
         operandOne = calculate(currentOperator, operandOne, operandTwo);
         operandTwo = "";
