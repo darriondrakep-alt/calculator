@@ -5,6 +5,7 @@ const container = document.querySelector(".container")
 let number = 0;
 let operatorClicked = false;
 let equalsClicked = false;
+let decimalClicked = false;
 const screen = document.querySelector(".screen")
 
 screen.textContent = number;
@@ -112,7 +113,15 @@ percent.addEventListener('click', () => {
 
 const decimal = document.querySelector('#decimal')
 decimal.addEventListener('click', () => {
-    return screen.textContent += ".";
+
+    if (operandOne.includes(".") === false){
+        screen.textContent += ".";
+        return operandOne += ".";
+            
+    } else if (operandTwo.includes(".") === false){
+        screen.textContent += "."
+        return operandTwo += "."
+    }
 })
 
 const plus = document.querySelector('#plus')
@@ -168,7 +177,7 @@ equals.addEventListener('click', () => {
     if (operandOne === "" || operandTwo === "" || currentOperator === ""){
         return;
     } else {
-        operandOne = screen.textContent = calculate(currentOperator, operandOne, operandTwo);
+        operandOne = Number(screen.textContent = calculate(currentOperator, operandOne, operandTwo)).toFixed(2);
         operatorClicked = false;
         equalsClicked = true;
         return operandTwo = "";
