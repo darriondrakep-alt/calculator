@@ -117,25 +117,47 @@ decimal.addEventListener('click', () => {
 
 const plus = document.querySelector('#plus')
 plus.addEventListener('click', () => {
+    
+     if (operandOne !== "" && operatorClicked !== false && operandTwo !== ""){
+        operandOne = calculate(currentOperator, operandOne, operandTwo);
+        operandTwo = "";
+        screen.textContent = operandOne;
+    }
     currentOperator = "+"
     operatorClicked = true;
     return screen.textContent += " + ";
 })
 const minus = document.querySelector('#minus')
 minus.addEventListener('click', () => {
+    if (operandOne !== "" && operatorClicked !== false && operandTwo !== ""){
+        operandOne = calculate(currentOperator, operandOne, operandTwo);
+        operandTwo = "";
+        screen.textContent = operandOne;
+    }
     currentOperator = "-"
     operatorClicked = true;
     return screen.textContent += " - ";
 })
 const times = document.querySelector('#times')
 times.addEventListener('click', () => {
+    if (operandOne !== "" && operatorClicked !== false && operandTwo !== ""){
+        operandOne = calculate(currentOperator, operandOne, operandTwo);
+        operandTwo = "";
+        screen.textContent = operandOne;
+    }
     currentOperator = "*"
     operatorClicked = true;
     return screen.textContent += " x ";
 })
 const divide = document.querySelector('#divide')
 divide.addEventListener('click', () => {
-    currentOperator = "÷"
+    
+    if (operandOne !== "" && operatorClicked !== false && operandTwo !== ""){
+        operandOne = calculate(currentOperator, operandOne, operandTwo);
+        operandTwo = "";
+        screen.textContent = operandOne;
+    }
+    currentOperator = "/"
     operatorClicked = true;
     return screen.textContent += " / ";
 })
@@ -186,7 +208,7 @@ const calculate = (operation, x, y) => {
         return operator.subtract(Number(x), Number(y));
     } else if (operation === "*"){
         return operator.multiply(Number(x), Number(y));
-    } else if (operation === "÷"){
+    } else if (operation === "/"){
         return operator.division(Number(x), Number(y));
     }
 }
