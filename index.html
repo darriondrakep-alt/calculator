@@ -3,15 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculator</title>
+    <title>Calculism</title>
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
 </head>
 <body>
-    
     <div class="container">
         <div class="h1-con">
-        <h1>Odin Calculator</h1>
+        <h1>Calculism™</h1>
         </div>
         <div class="screen"></div>
         <div class="btns">
@@ -36,5 +35,93 @@
             <button class="btn" id="equals">=</button>
         </div>
     </div>
+
+    <div id="openModal"></div>
+
+    <div id="paywallContainer">
+    <dialog id="paywall">
+        <div class="paywallHeader">
+            <button id="closeBtn">X</button>
+            <div id="paywallTitle">
+            <h3>Calculism™</h3>
+            <h2>Your Numbers. Our Business</h2>
+            <p><em>Your calculations deserve better. Your wallet, however, is another matter.</em></p>
+            <p>Choose your subscription plan</p>
+            </div>
+            <div></div>
+        </div>
+        <div class="plansCon">
+            <div class="plans" id="basic">
+                <div class="title">
+                    <h3>Basic </h3>
+                </div>
+                <p>Everything you need to do math, with a few limitations.</p>
+                <hr>
+                <ul>
+                    <li>Maximum of 2 digits per operand</li>
+                    <li>Addition and subtraction only</li>
+                    <li>3 calculations per minute</li>
+                    <li>Decimal calculations are a premium feature</li>
+                    <li>Ads after every successful calculation</li>
+                </ul>
+                <hr>
+                <h3 class="price">$4.99<span> /mo</span></h3>
+                <button>Get It Now</button>
+            </div>
+            <div class="plans" id="pro">
+                <div class="title">
+                    <h3>Pro</h3>
+                <p id="recomm">Recommended</p>
+                </div>
+                <p>More calculations, fewer restrictions, and absolutely no reason to upgrade.</p>
+                <hr>
+                <ul>
+                    <li>Maximum of 5 digits per operand</li>
+                    <li>Addition, subtraction, multiplication and division</li>
+                    <li>Decimal support included</li>
+                    <li>Only 2 calculation  histories saved.</li>
+                    <li>Unlimited calculations</li>
+                </ul>
+                <hr>
+                <h3 class="price">$9.99<span> /mo</span></h3>
+                <button id="recommendedBtn">Get It Now</button>
+            </div>
+            <div class="plans" id="enterprise">
+                <div class="title">
+                    <h3>Enterprise</h3>
+                    </div>
+                    <p>Advanced mathematical capabilities for organizations with money to waste.</p>
+                <hr>
+                <ul>
+                    <li>Unlimited digits</li>
+                    <li>All mathematical operations unlocked</li>
+                    <li>Unlimited calculation history</li>
+                    <li>Ad-free experience</li>
+                    <li>24/7 customer support for mathematical emergencies</li>
+                </ul>
+                <hr>
+                <h3 class="price">$29.99<span> /mo</span></h3>
+                <button>Get It Now</button>
+            </div>
+            <div class="plans" id="lifetime">
+                <div class="title">
+                    <h3>Lifetime</h3>
+                </div>
+                <p>One payment. Unlimited math. Zero financial literacy.</p>
+                <hr>
+                <ul>
+                    <li>All Enterprise features</li>
+                    <li>Never pay for basic  arithmetic again</li>
+                    <li>Free selfie with Hev Abi</li>
+                    <li>Facebook live shout out</li>
+                    <li>Our gratitude</li>
+                </ul>
+                <hr>
+                <h3 class="price">$499.99</h3>
+                <button>Get It Now</button>
+            </div>
+        </div>
+    </dialog>
+    </div>
 </body>
-</html>     
+</html>

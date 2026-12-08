@@ -131,9 +131,9 @@ decimal.addEventListener('click', () => {
 const plus = document.querySelector('#plus')
 plus.addEventListener('click', () => {
     
-    if (currentOperator.includes("+")){
+    /*if (currentOperator.includes("+")){
         return
-    }
+    }*/
 
      if (operandOne !== "" && operatorClicked !== false && operandTwo !== ""){
         operandOne = calculate(currentOperator, operandOne, operandTwo);
@@ -190,9 +190,11 @@ divide.addEventListener('click', () => {
     return screen.textContent += " / ";
 })
 
+const paywall = document.getElementById("paywall")
+
 const equals = document.querySelector('#equals')
 equals.addEventListener('click', () => {
-    
+    paywall.showModal();
     if (operandOne === "" || operandTwo === "" || currentOperator === ""){
         return;
     } else {
@@ -266,3 +268,13 @@ del.addEventListener('click', () => {
         screen.textContent = screen.textContent.slice(0, -1);
     }
 })
+
+const openModal = document.getElementById("openModal")
+
+const closeBtn = document.getElementById("closeBtn")
+closeBtn.className = "closeBtn"
+
+closeBtn.addEventListener('click', () => {
+    paywall.close();
+})
+
