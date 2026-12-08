@@ -10,7 +10,6 @@
     --secondary-surfaces: #263653;
     --highlights-and-accents: #22d3ee;
     --cards-and-containers: #151d32;
-    border: 1px solid red;
 }
 
 body{
@@ -143,6 +142,10 @@ dialog::backdrop{
 
 }
 
+#xBtn{
+    padding-bottom: 12vh;
+}
+
 #paywallTitle{
     
     display: flex;
@@ -150,6 +153,11 @@ dialog::backdrop{
     gap: 10px;
     align-items:  center;
 }
+
+#paywallTitle h2{
+    color: #f8fafc;
+}
+
 #paywallTitle h3{
     background: linear-gradient(110deg, rgba(255,255,255,0) 38%, 
                                         rgba(255,255,255,0.65) 47%, 
@@ -164,6 +172,11 @@ dialog::backdrop{
     background-clip: text;
     -webkit-text-fill-color: transparent;
 }
+
+#paywallTitle p{
+    color: #cbd5e1;
+}
+
 .plans{
     background-color: #151D32;
     display: flex;
